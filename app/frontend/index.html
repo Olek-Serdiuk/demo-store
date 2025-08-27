@@ -81,6 +81,20 @@
       font-weight: bold;
       margin-top: 0.2em;
     }
+    .buy-button {
+      background: #4e7c2c;
+      color: white;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-weight: bold;
+      cursor: pointer;
+      margin-top: 8px;
+      transition: background 0.2s;
+    }
+    .buy-button:hover {
+      background: #3a5c22;
+    }
     .loading {
       text-align: center;
       color: #888;
@@ -111,6 +125,7 @@
             <h3>${p.name}</h3>
             <p class="category">${p.category || ''}</p>
             <p class="price">${p.price} ${p.currency || '$'}</p>
+            <button class="buy-button" onclick="buyProduct(${p.id}, '${p.name}', event)">Buy Now</button>
           `;
           grid.appendChild(link);
         });
@@ -119,6 +134,33 @@
         loadingDiv.textContent = 'Failed to load products.';
       }
     }
+    
+    async function buyProduct(productId, productName, event) {
+      event.preventDefault();
+      event.stopPropagation();
+      
+      try {
+        const response = await fetch('/api/purchase', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({
+            product_id: productId,
+            product_name: productName
+          })
+        });
+        
+        if (response.ok) {
+          window.location.href = '/frontend/thank-you.html';
+        } else {
+          alert('Purchase failed. Please try again.');
+        }
+      } catch (error) {
+        alert('Purchase failed. Please try again.');
+      }
+    }
+    
     loadProducts();
   </script>
 </body>

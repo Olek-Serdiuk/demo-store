@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Thank You - Purchase Complete</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      margin: 2em;
+      background: linear-gradient(135deg, #e9f5e1 0%, #f7ecd0 100%);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+    .thank-you-card {
+      border: 2px solid #bfa76f;
+      border-radius: 16px;
+      padding: 3em 2.5em;
+      max-width: 500px;
+      text-align: center;
+      color: #3d2c0f;
+      background: #fffbe9;
+      box-shadow: 0 8px 24px rgba(78,124,44,0.15);
+      position: relative;
+    }
+    .thank-you-card::before {
+      content: "🎉";
+      position: absolute;
+      top: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 3em;
+      background: #fffbe9;
+      padding: 0 10px;
+    }
+    h1 {
+      color: #4e7c2c;
+      font-family: 'Merriweather', serif;
+      font-size: 2.5em;
+      margin-bottom: 0.5em;
+      text-shadow: 1px 2px 0 #d6c7a1;
+    }
+    p {
+      font-size: 1.2em;
+      line-height: 1.6;
+      margin-bottom: 1.5em;
+      color: #5d4a2a;
+    }
+    .home-button {
+      background: #4e7c2c;
+      color: white;
+      border: none;
+      padding: 15px 30px;
+      border-radius: 8px;
+      font-weight: bold;
+      font-size: 1.1em;
+      cursor: pointer;
+      transition: background 0.2s;
+      text-decoration: none;
+      display: inline-block;
+    }
+    .home-button:hover {
+      background: #3a5c22;
+    }
+  </style>
+</head>
+<body>
+  <div class="thank-you-card">
+    <h1>Thank You!</h1>
+    <p>Your purchase has been completed successfully. We appreciate your business and hope you enjoy your product!</p>
+    <a href="/frontend/index.html" class="home-button">Return to Home</a>
+  </div>
+</body>
+</html>

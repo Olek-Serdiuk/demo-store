@@ -1,4 +1,5 @@
 from fastapi import APIRouter, HTTPException
+from pydantic import BaseModel
 from database import AsyncSessionLocal
 from models import Product
 from sqlalchemy import select
@@ -6,6 +7,10 @@ from sqlalchemy.orm import selectinload
 import asyncio
 
 router = APIRouter()
+
+class PurchaseRequest(BaseModel):
+    product_id: int
+    product_name: str
 
 @router.get("/products/{product_id}")
 async def get_product(product_id: int):
@@ -88,3 +93,15 @@ async def get_product_availability(product_id: int):
         stock = product.inventory.in_stock if product.inventory else 0
         availability = "In Stock" if stock > 0 else "Out of Stock"
         return {"product_id": product_id, "product_name": product.name, "availability": availability}
+
+@router.post("/purchase")
+async def purchase_product(purchase_request: PurchaseRequest):
+    async with AsyncSessionLocal() as session:
+        result = await session.execute(select(Product).where(Product.id == purchase_request.product_id))
+        product = result.scalar_one_or_none()
+        if product is None:
+            raise HTTPException(status_code=404, detail="Product not found")
+        
+        # Here you would typically process the payment, update inventory, etc.
+        # For now, we'll just return a success response
+        return {"message": "Purchase successful", "product_id": purchase_request.product_id, "product_name": purchase_request.product_name}
